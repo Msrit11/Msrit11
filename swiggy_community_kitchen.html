@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Community Kitchen - Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .screen {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+        }
+        
+        .screen-title {
+            background: #FF6B6B;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: -20px -20px 20px -20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .nav-item {
+            padding: 8px 12px;
+            background: #e9ecef;
+            border-radius: 20px;
+            font-size: 12px;
+            text-align: center;
+            flex: 1;
+            margin: 0 2px;
+        }
+        
+        .nav-item.active {
+            background: #FF6B6B;
+            color: white;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #FF6B6B;
+        }
+        
+        .card-header {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #FF6B6B;
+        }
+        
+        .card-content {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin: 2px;
+        }
+        
+        .button {
+            background: #FF6B6B;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .button.secondary {
+            background: #6c757d;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FF6B6B;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .map-placeholder {
+            background: #e9ecef;
+            height: 150px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #6c757d;
+        }
+        
+        .feature-highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .wireframe-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍳 Swiggy Community Kitchen</h1>
+            <p>Connecting Communities Through Shared Cooking Experiences</p>
+        </div>
+        
+        <div class="wireframe-grid">
+            <!-- Home Screen -->
+            <div class="screen">
+                <div class="screen-title">Home Dashboard</div>
+                
+                <div class="navigation">
+                    <div class="nav-item active">Discover</div>
+                    <div class="nav-item">Cook</div>
+                    <div class="nav-item">Learn</div>
+                    <div class="nav-item">Events</div>
+                </div>
+                
+                <input type="text" class="search-bar" placeholder="🔍 Search experiences, cuisines, locations...">
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">127</div>
+                        <div class="stat-label">Active Kitchens</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">48</div>
+                        <div class="stat-label">Today's Events</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">2.3k</div>
+                        <div class="stat-label">Community Members</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🔥 Trending: Bengali Fish Curry Workshop</div>
+                    <div class="card-content">
+                        Learn authentic Bengali cooking with Grandma Sita<br>
+                        📍 Green Valley Community Center<br>
+                        ⏰ Today, 6:00 PM | 👥 8 spots left
+                    </div>
+                    <div class="tag">Beginner Friendly</div>
+                    <div class="tag">Vegetarian Options</div>
+                    <button class="button">Join Experience - ₹299</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🌟 New: Italian Pasta Making</div>
+                    <div class="card-content">
+                        Master the art of handmade pasta<br>
+                        📍 Urban Hub Co-working Space<br>
+                        ⏰ Tomorrow, 11:00 AM | 👥 5 spots left
+                    </div>
+                    <div class="tag">Hands-on</div>
+                    <div class="tag">Take Home</div>
+                    <button class="button">Book Now - ₹450</button>
+                </div>
+            </div>
+            
+            <!-- Cook/Host Screen -->
+            <div class="screen">
+                <div class="screen-title">Host an Experience</div>
+                
+                <div class="profile-header">
+                    <div class="avatar">RS</div>
+                    <div>
+                        <div style="font-weight: bold;">Ravi Sharma</div>
+                        <div style="color: #666; font-size: 14px;">⭐ 4.8 Rating | 23 Sessions</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">Create New Experience</div>
+                    <div class="card-content">
+                        <input type="text" style="width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ddd; border-radius: 4px;" placeholder="Experience Title">
+                        <select style="width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ddd; border-radius: 4px;">
+                            <option>Select Cuisine Type</option>
+                            <option>Indian</option>
+                            <option>Italian</option>
+                            <option>Chinese</option>
+                            <option>Continental</option>
+                        </select>
+                        <input type="number" style="width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ddd; border-radius: 4px;" placeholder="Price per person (₹)">
+                    </div>
+                    <button class="button">Create Experience</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">📊 Your Performance</div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number">₹12,450</div>
+                            <div class="stat-label">This Month</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">127</div>
+                            <div class="stat-label">Happy Learners</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🗓️ Upcoming Sessions</div>
+                    <div class="card-content">
+                        <strong>Tomorrow 11:00 AM</strong><br>
+                        Rajasthani Dal Baati Churma<br>
+                        👥 6 attendees confirmed
+                    </div>
+                    <button class="button secondary">Manage Session</button>
+                </div>
+            </div>
+            
+            <!-- Community Kitchen Spaces -->
+            <div class="screen">
+                <div class="screen-title">Find Kitchen Spaces</div>
+                
+                <div class="map-placeholder">
+                    📍 Interactive Map View<br>
+                    Showing nearby community kitchens
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🏢 Green Valley Community Center</div>
+                    <div class="card-content">
+                        Professional kitchen with 6 cooking stations<br>
+                        📍 2.3 km away | 💰 ₹200/hour<br>
+                        ⭐ 4.7 rating | Available: 6 PM - 10 PM
+                    </div>
+                    <div class="tag">AC</div>
+                    <div class="tag">Parking</div>
+                    <div class="tag">Equipment Included</div>
+                    <button class="button">Book Space</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🏠 Sunrise Apartments Clubhouse</div>
+                    <div class="card-content">
+                        Cozy kitchen perfect for small groups<br>
+                        📍 1.8 km away | 💰 ₹150/hour<br>
+                        ⭐ 4.5 rating | Available: 5 PM - 9 PM
+                    </div>
+                    <div class="tag">Home-style</div>
+                    <div class="tag">Gardens</div>
+                    <button class="button">Book Space</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">💼 Urban Hub Co-working</div>
+                    <div class="card-content">
+                        Modern kitchen with streaming setup<br>
+                        📍 3.1 km away | 💰 ₹300/hour<br>
+                        ⭐ 4.9 rating | Available: All day
+                    </div>
+                    <div class="tag">Live Streaming</div>
+                    <div class="tag">Photography Setup</div>
+                    <button class="button">Book Space</button>
+                </div>
+            </div>
+            
+            <!-- Restaurant Partner Integration -->
+            <div class="screen">
+                <div class="screen-title">Restaurant Partner Dashboard</div>
+                
+                <div class="card">
+                    <div class="card-header">🍽️ Test Kitchen Program</div>
+                    <div class="card-content">
+                        Test new menu items with real customers before launch<br>
+                        Get instant feedback and refine recipes
+                    </div>
+                    <button class="button">Start Test Kitchen</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">📊 Community Insights</div>
+                    <div class="card-content">
+                        • 78% prefer spicy food in your area<br>
+                        • Pasta dishes trending +45% this month<br>
+                        • Best time slots: 7-9 PM weekdays
+                    </div>
+                    <button class="button secondary">View Full Report</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">👨‍🍳 Chef Collaboration</div>
+                    <div class="card-content">
+                        Connect with home cooks to expand your delivery range<br>
+                        Licensed home kitchens in your network
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Partner Cooks</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">₹45k</div>
+                            <div class="stat-label">Monthly Revenue</div>
+                        </div>
+                    </div>
+                    <button class="button">Find Cooks</button>
+                </div>
+            </div>
+            
+            <!-- Delivery Executive Features -->
+            <div class="screen">
+                <div class="screen-title">Delivery Partner Hub</div>
+                
+                <div class="profile-header">
+                    <div class="avatar">AK</div>
+                    <div>
+                        <div style="font-weight: bold;">Ajay Kumar</div>
+                        <div style="color: #666; font-size: 14px;">⭐ 4.9 Rating | 1,247 Deliveries</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🎯 New Income Stream: Experience Assistant</div>
+                    <div class="card-content">
+                        Help facilitate cooking experiences:<br>
+                        • Setup assistance: ₹100 per session<br>
+                        • Ingredient sourcing: ₹150 per session<br>
+                        • Cleanup support: ₹100 per session
+                    </div>
+                    <button class="button">Join Assistant Program</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">📦 Fresh Ingredient Delivery</div>
+                    <div class="card-content">
+                        Specialized delivery for cooking experiences<br>
+                        Higher earnings: ₹25-50 per delivery<br>
+                        Flexible timing around experiences
+                    </div>
+                    <div class="tag">Premium Service</div>
+                    <div class="tag">Higher Earnings</div>
+                    <button class="button">Start Fresh Delivery</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">📊 Today's Opportunities</div>
+                    <div class="card-content">
+                        <strong>3 Experience Assistances Available</strong><br>
+                        • Bengali Cooking - 6 PM (₹200)<br>
+                        • Pasta Making - 7 PM (₹250)<br>
+                        • Ingredient Run - 5:30 PM (₹150)
+                    </div>
+                    <button class="button">View All</button>
+                </div>
+            </div>
+            
+            <!-- Social Learning Features -->
+            <div class="screen">
+                <div class="screen-title">Learn & Connect</div>
+                
+                <div class="card">
+                    <div class="card-header">📚 Your Learning Path</div>
+                    <div class="card-content">
+                        <strong>Progress: Beginner → Intermediate</strong><br>
+                        <div style="background: #e9ecef; height: 8px; border-radius: 4px; margin: 10px 0;">
+                            <div style="background: #FF6B6B; height: 8px; width: 65%; border-radius: 4px;"></div>
+                        </div>
+                        3 of 5 basic techniques mastered
+                    </div>
+                    <button class="button">Continue Learning</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🏆 Achievements & Badges</div>
+                    <div class="card-content">
+                        <div class="tag">🔥 Spice Master</div>
+                        <div class="tag">🍝 Pasta Pro</div>
+                        <div class="tag">👥 Community Helper</div>
+                        <div class="tag">📸 Recipe Sharer</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">👥 Your Cooking Circle</div>
+                    <div class="card-content">
+                        <strong>12 cooking buddies</strong><br>
+                        Recent activity:<br>
+                        • Priya shared "Perfect Biryani Tips"<br>
+                        • Rahul completed "Thai Curry Challenge"
+                    </div>
+                    <button class="button secondary">View Circle</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🎥 Recipe Library</div>
+                    <div class="card-content">
+                        Access recorded sessions and exclusive recipes<br>
+                        <strong>247 recipes</strong> in your collection<br>
+                        Latest: "Grandmother's Secret Kheer"
+                    </div>
+                    <button class="button">Browse Library</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="feature-highlight">
+            <h2>🚀 Key Innovation Points</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🏠 Space Utilization</h3>
+                    <p>Transform unused community spaces into revenue-generating cooking hubs</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👥 Community Building</h3>
+                    <p>Strengthen local bonds through shared food experiences and cultural exchange</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Multiple Revenue Streams</h3>
+                    <p>New income opportunities for all stakeholders in the Swiggy ecosystem</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔄 Ecosystem Integration</h3>
+                    <p>Seamlessly connects with existing Swiggy services and partners</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
